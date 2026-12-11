@@ -43,7 +43,9 @@ metrics:
   ## enable metrics scraping
   ##
   enableScraping: true
-  port: 8080
+  port: "{{ index .Values.usablePorts 0 }}"
+
+healthPort: "{{ index .Values.usablePorts 2 }}"
 
 egressFilter:
   blackholingEnabled: true
@@ -78,3 +80,8 @@ egressFilter:
 #      -----BEGIN PRIVATE KEY-----
 #      ...
 #      -----END PRIVATE KEY-----
+
+usablePorts:
+- 8080  # metrics
+- 10250 # webhook server
+- 8081  # healthcheck
